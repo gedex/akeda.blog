@@ -1,0 +1,4 @@
+/* Clear space around the logo: at least a quarter of its height, 8px. */
+.wp-block-akeda-logo { padding-block: .5rem; }
+.wp-block-akeda-logo a { display: block; }
+.wp-block-akeda-logo img { display: block; inline-size: auto; block-size: 2rem; aspect-ratio: 156 / 100; }

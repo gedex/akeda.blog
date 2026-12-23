@@ -1,0 +1,9 @@
+{
+	"name": "akeda-blog",
+	"private": true,
+	"description": "Block theme for akeda.blog and a local site to test it on.",
+	"scripts": {
+		"start": "bash bin/start.sh",
+		"zip": "bash bin/zip.sh"
+	}
+}

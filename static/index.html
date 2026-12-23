@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Akeda Bagus</title>
+	<meta name="description" content="Akeda Bagus is a code wrangler at Automattic, living in Bekasi, Indonesia.">
+	<meta name="theme-color" content="#1b1b1b">
+	<link rel="icon" href="favicon.ico" sizes="32x32">
+	<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+	<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="assets/css/style.css">
+	<script defer src="assets/js/glow.js"></script>
+	<script defer src="assets/js/room.js"></script>
+</head>
+<body>
+	<a class="skip-link" href="#content">Skip to content</a>
+
+	<header class="site-header">
+		<a class="site-title" href="index.html" rel="home" aria-label="AB, home">
+			<img class="site-logo" src="assets/img/logo.svg" alt="" width="50" height="32">
+		</a>
+		<nav class="site-nav" aria-label="Main">
+			<ul>
+				<li><a href="index.html#posts">Posts</a></li>
+				<li><a href="about.html">About</a></li>
+				<li><a href="about.html#projects">Projects</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main id="content" class="site-main home">
+		<div class="room" data-room data-animated="assets/img/lofi-room.gif" data-still="assets/img/lofi-room.png">
+			<picture>
+				<source media="(prefers-reduced-motion: reduce)" srcset="assets/img/lofi-room.png">
+				<img src="assets/img/lofi-room.gif" width="480" height="480" fetchpriority="high" alt="Pixel art of an engineer with glasses, a small chin beard, headphones and a black t-shirt typing at a desk in a cozy apartment at night, with a steaming coffee.">
+			</picture>
+			<button class="room-toggle" type="button" hidden>
+				<svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>
+				<svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v1h2v1h2v1h2v1h2v4h-2v1H9v1H7v1H5v1H3z"/></svg>
+				<span class="room-toggle-label screen-reader-text">Pause animation</span>
+			</button>
+		</div>
+
+		<div class="home-words">
+			<section class="intro">
+				<h1>Hi, I’m Akeda.</h1>
+				<p>I’m a code wrangler at Automattic, living in Bekasi, Indonesia. I write about code, travel and training. <a href="about.html">More about me</a></p>
+			</section>
+
+			<section class="recent" id="posts" aria-labelledby="posts-title">
+				<h2 id="posts-title">Recent posts</h2>
+				<ul class="post-list">
+					<li>
+						<a href="https://akeda.blog/2026/06/12/indonesia-is-not-okay-right-now/">Indonesia Is Not Okay Right Now</a>
+						<span class="post-meta"><time datetime="2026-06-12">12 June 2026</time></span>
+					</li>
+					<li>
+						<a href="https://akeda.blog/2026/06/11/jalan-pagi-pml/" lang="id" hreflang="id">Jalan Pagi — PML</a>
+						<span class="post-meta"><time datetime="2026-06-11">11 June 2026</time>, in Indonesian</span>
+					</li>
+					<li>
+						<a href="post-museum.html">Museum Nasional Indonesia</a>
+						<span class="post-meta"><time datetime="2026-01-26">26 January 2026</time></span>
+					</li>
+					<li>
+						<a href="post.html">Trying a New Periodization Program</a>
+						<span class="post-meta"><time datetime="2023-09-20">20 September 2023</time></span>
+					</li>
+					<li>
+						<a href="https://akeda.blog/2021/06/23/health-calculator-package/">health-calculator package</a>
+						<span class="post-meta"><time datetime="2021-06-23">23 June 2021</time></span>
+					</li>
+				</ul>
+				<a href="https://akeda.blog/">All posts</a>
+			</section>
+		</div>
+	</main>
+
+	<footer class="site-footer">
+		<ul>
+			<li><a href="https://github.com/gedex">GitHub</a></li>
+			<li><a href="https://profiles.wordpress.org/akeda/">WordPress.org</a></li>
+			<li><a href="https://akeda.blog/feed/">RSS feed</a></li>
+		</ul>
+	</footer>
+</body>
+</html>

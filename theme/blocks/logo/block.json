@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "akeda/logo",
+	"title": "AB logo",
+	"category": "theme",
+	"icon": "admin-home",
+	"description": "The AB logo, linked to the home page.",
+	"textdomain": "akeda",
+	"supports": { "autoRegister": true, "html": false, "multiple": false },
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

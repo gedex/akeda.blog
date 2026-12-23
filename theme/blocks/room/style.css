@@ -1,0 +1,59 @@
+/* The art is 120x120 and only ever shown at whole multiples of that. */
+.wp-block-akeda-room {
+	--room: 480px;
+	position: relative;
+	inline-size: var(--room);
+	/* The drawing starts 7px in and 6px down. Pull it to the page edge. */
+	margin-inline-start: calc(var(--room) * -7 / 120);
+	margin-block-start: calc(var(--room) * -6 / 120);
+}
+.wp-block-akeda-room img {
+	display: block;
+	inline-size: var(--room);
+	block-size: var(--room);
+	image-rendering: pixelated;
+}
+
+/* Mouse glow, drawn by glow.js behind everything. */
+.glow {
+	position: fixed;
+	inset: 0 auto auto 0;
+	z-index: -1;
+	image-rendering: pixelated;
+	pointer-events: none;
+}
+@media print, (forced-colors: active) {
+	.glow { display: none; }
+}
+
+/* A small icon in the empty corner of the art, inside a 44px target. */
+.wp-block-akeda-room button {
+	position: absolute;
+	inset-block-end: 0;
+	/* Lines the icon, not the target, up with the page edge. */
+	inset-inline-start: calc(var(--room) * 7 / 120 - .875rem);
+	display: grid;
+	place-items: center;
+	inline-size: 2.75rem;
+	block-size: 2.75rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--wp--preset--color--dim);
+	cursor: pointer;
+}
+.wp-block-akeda-room button[hidden] { display: none; }
+.wp-block-akeda-room button:hover,
+.wp-block-akeda-room button:focus-visible { color: var(--wp--preset--color--lamp); }
+.wp-block-akeda-room button:focus-visible { outline-offset: -4px; }
+.wp-block-akeda-room button svg { inline-size: 1rem; block-size: 1rem; fill: currentColor; }
+.wp-block-akeda-room button .icon-play,
+.wp-block-akeda-room button.is-paused .icon-pause { display: none; }
+.wp-block-akeda-room button.is-paused .icon-play { display: block; }
+
+@media (max-width: 519px) {
+	.wp-block-akeda-room { --room: 360px; }
+}
+@media (max-width: 359px) {
+	.wp-block-akeda-room { --room: 240px; }
+}

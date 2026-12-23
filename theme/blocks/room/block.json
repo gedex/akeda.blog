@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "akeda/room",
+	"title": "Pixel art room",
+	"category": "theme",
+	"icon": "format-image",
+	"description": "The animated room with a pause button, and a quiet glow that follows the mouse.",
+	"textdomain": "akeda",
+	"supports": { "autoRegister": true, "html": false, "multiple": false, "interactivity": true },
+	"style": "file:./style.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

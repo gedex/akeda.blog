@@ -1,0 +1,8 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/",
+	"steps": [
+		{ "step": "activateTheme", "themeFolderName": "akeda" },
+		{ "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; require '/local/seed.php';" }
+	]
+}

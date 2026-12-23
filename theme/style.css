@@ -1,0 +1,114 @@
+/*
+Theme Name: Akeda
+Theme URI: https://akeda.blog/
+Author: Akeda Bagus
+Author URI: https://akeda.blog/
+Description: A dark, quiet block theme for akeda.blog with a pixel art room on the home page.
+Requires at least: 7.0
+Tested up to: 7.2
+Requires PHP: 8.1
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: akeda
+*/
+
+/* Only what theme.json cannot express. Colors, type and spacing live there. */
+
+:root { color-scheme: dark; scroll-padding-block-start: 1.5rem; }
+body { overflow-wrap: break-word; }
+::selection { background: var(--wp--preset--color--selection); color: var(--wp--preset--color--contrast); }
+:focus-visible { outline: 2px solid var(--wp--preset--color--lamp); outline-offset: 4px; border-radius: 2px; }
+h1, h2, h3, h4 { text-wrap: balance; }
+p { text-wrap: pretty; }
+a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
+
+/* The footer stays at the bottom of short pages. */
+.wp-site-blocks { display: flex; flex-direction: column; min-block-size: 100svh; }
+.wp-site-blocks > * { margin-block: 0; }
+.wp-site-blocks > main { flex: 1; }
+
+/* Header and footer */
+.wp-block-navigation .wp-block-navigation-item__content { padding-block: .5rem; }
+.wp-block-navigation .wp-block-navigation-item__content[aria-current] { color: var(--wp--preset--color--contrast); }
+.wp-block-list.is-style-inline {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1.5rem;
+	padding: 0;
+	list-style: none;
+}
+.wp-block-list.is-style-inline a {
+	display: block;
+	padding-block: .5rem;
+	color: var(--wp--preset--color--muted);
+	font-size: 1.0625rem;
+	text-decoration: none;
+}
+.wp-block-list.is-style-inline a:hover { color: var(--wp--preset--color--lamp); }
+
+/* Home: the room leads, the words sit beside it. */
+.akeda-home { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(1.5rem, 6vw, 6rem); align-items: start; }
+.akeda-home > * { margin-block: 0; }
+.akeda-intro p { max-inline-size: 34ch; }
+.akeda-intro p a { white-space: nowrap; }
+@media (max-width: 859px) {
+	.akeda-home { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; }
+}
+
+/* Post lists */
+.akeda-posts .wp-block-post-title a { color: var(--wp--preset--color--contrast); text-decoration: none; }
+.akeda-posts .wp-block-post-title a:hover { color: var(--wp--preset--color--lamp); text-decoration: underline; text-decoration-thickness: 1px; }
+
+/* A name with its detail underneath, one per line. */
+.wp-block-list.is-style-stacked { display: grid; gap: 1.125rem; padding: 0; list-style: none; color: var(--wp--preset--color--muted); font-size: var(--wp--preset--font-size--small); }
+.wp-block-list.is-style-stacked strong { color: var(--wp--preset--color--contrast); font-size: var(--wp--preset--font-size--medium); font-weight: 550; }
+
+/* Writing */
+.wp-block-post-content > :is(h2, h3, h4):not(:first-child) { margin-block-start: 2.5rem; }
+.wp-block-post-content :is(ul, ol):not([class*="is-style-"]) { padding-inline-start: 1.375rem; }
+.wp-block-post-content li + li { margin-block-start: .5rem; }
+.wp-block-post-content .is-style-stacked li + li { margin-block-start: 0; }
+.wp-block-post-content img { max-inline-size: 100%; block-size: auto; }
+.wp-block-post-content pre:not([class]) { padding: 1.25rem 1.5rem; border-radius: 4px; background: var(--wp--preset--color--surface); color: var(--wp--preset--color--contrast); font: .9375rem/1.6 var(--wp--preset--font-family--code); }
+.wp-block-post-content pre { overflow-x: auto; }
+.wp-block-post-content :not(pre) > code { padding: .125em .375em; border-radius: 3px; background: var(--wp--preset--color--surface); font: .9375rem var(--wp--preset--font-family--code); }
+
+/* Tables grow past the text column when they need to, then scroll. */
+.wp-block-post-content > .wp-block-table { inline-size: fit-content; min-inline-size: min(100%, 42rem); max-inline-size: min(100%, var(--wp--style--global--wide-size)); }
+.wp-block-table table { font-size: 1rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.wp-block-table :is(th, td) { padding: .625rem .75rem; border: 0; border-block-end: 1px solid rgb(255 255 255 / .12); text-align: start; vertical-align: top; }
+.wp-block-table :is(th, td):first-child { padding-inline-start: 0; }
+.wp-block-table thead { border: 0; }
+.wp-block-table th { color: var(--wp--preset--color--contrast); font-weight: 550; }
+
+/* Galleries use the wide width without needing the wide setting. */
+.wp-block-post-content > .wp-block-gallery:not(.alignfull) { max-inline-size: var(--wp--style--global--wide-size); margin-block: 3rem; }
+.wp-block-gallery.columns-default.has-nested-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.wp-block-gallery.columns-default.has-nested-images figure.wp-block-image { inline-size: 100% !important; margin: 0; }
+.wp-block-gallery.columns-default.is-cropped figure.wp-block-image img { aspect-ratio: 3 / 4; object-fit: cover; }
+@media (min-width: 860px) {
+	.wp-block-gallery.columns-default.has-nested-images { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+}
+
+/* Older and newer post */
+.wp-block-post-navigation-link a { display: block; color: var(--wp--preset--color--muted); font-size: 1rem; text-decoration: none; }
+.wp-block-post-navigation-link .post-navigation-link__title { display: block; margin-block-start: .25rem; color: var(--wp--preset--color--contrast); font-size: var(--wp--preset--font-size--medium); font-weight: 550; line-height: 1.35; }
+.wp-block-post-navigation-link a:hover .post-navigation-link__title { color: var(--wp--preset--color--lamp); }
+
+/* Forms */
+:is(.wp-block-search__input, .comment-form :is(input:not([type="submit"], [type="checkbox"]), textarea)) {
+	box-sizing: border-box;
+	inline-size: 100%;
+	padding: .625rem .875rem;
+	border: 1px solid #8a8a8a;
+	border-radius: 4px;
+	background: transparent;
+	color: var(--wp--preset--color--contrast);
+	font: inherit;
+}
+.comment-form label { display: block; margin-block-end: .25rem; }
+.comment-form .comment-form-cookies-consent { display: flex; gap: .625rem; align-items: baseline; }
+.wp-block-comment-template, .wp-block-comment-template ol { padding: 0; list-style: none; }
+.wp-block-comment-template ol { padding-inline-start: 1.5rem; }
+.wp-block-comments .comment-respond { margin-block-start: 3rem; }

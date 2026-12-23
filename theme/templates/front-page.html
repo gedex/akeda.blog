@@ -1,0 +1,41 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"clamp(1.5rem, 5vw, 4rem)","bottom":"var:preset|spacing|20"}}},"layout":{"type":"constrained","contentSize":"80rem"}} -->
+<main class="wp-block-group" style="padding-top:clamp(1.5rem, 5vw, 4rem);padding-bottom:var(--wp--preset--spacing--20)"><!-- wp:group {"className":"akeda-home","layout":{"type":"default"}} -->
+<div class="wp-block-group akeda-home"><!-- wp:akeda/room /-->
+
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"0.5rem"},"blockGap":"3rem"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group" style="padding-top:0.5rem"><!-- wp:group {"className":"akeda-intro","style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group akeda-intro"><!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">Hi, I’m Akeda.</h1>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"style":{"typography":{"lineHeight":"1.5"}},"fontSize":"large"} -->
+<p class="has-large-font-size" style="line-height:1.5">I’m a code wrangler at Automattic, living in Bekasi, Indonesia. I write about code, travel and training. <a href="/about/">More about me</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"style":{"spacing":{"blockGap":"1.25rem"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:heading {"fontSize":"x-large"} -->
+<h2 class="wp-block-heading has-x-large-font-size">Recent posts</h2>
+<!-- /wp:heading -->
+
+<!-- wp:query {"query":{"perPage":5,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"akeda-posts"} -->
+<div class="wp-block-query akeda-posts"><!-- wp:post-template {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}}} -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group"><!-- wp:post-title {"level":3,"isLink":true,"style":{"typography":{"fontWeight":"550","letterSpacing":"0","lineHeight":"1.35"}},"fontSize":"medium","fontFamily":"body"} /-->
+
+<!-- wp:post-date {"format":"j F Y","metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"date"}}}},"fontSize":"small"} /--></div>
+<!-- /wp:group -->
+<!-- /wp:post-template --></div>
+<!-- /wp:query -->
+
+<!-- wp:paragraph -->
+<p><a href="/posts/">All posts</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

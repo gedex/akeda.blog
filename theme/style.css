@@ -7,7 +7,7 @@ Description: A dark, quiet block theme for akeda.blog with a pixel art room on t
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Version: 1.0.0
+Version: 1.0.1
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: akeda
@@ -74,6 +74,11 @@ a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .wp-block-post-content pre { overflow-x: auto; }
 .wp-block-post-content :not(pre) > code { padding: .125em .375em; border-radius: 3px; background: var(--wp--preset--color--surface); font: .9375rem var(--wp--preset--font-family--code); }
 
+/* Quotes in older posts have no block class, so theme.json misses them. */
+.wp-block-post-content blockquote:not(.wp-block-quote, .wp-block-pullquote) { box-sizing: border-box; padding: 1.25rem 1.5rem; background: var(--wp--preset--color--surface); color: var(--wp--preset--color--contrast); }
+.wp-block-post-content blockquote > :first-child { margin-block-start: 0; }
+.wp-block-post-content blockquote > :last-child { margin-block-end: 0; }
+
 /* Tables grow past the text column when they need to, then scroll. */
 .wp-block-post-content > .wp-block-table { inline-size: fit-content; min-inline-size: min(100%, 42rem); max-inline-size: min(100%, var(--wp--style--global--wide-size)); }
 .wp-block-table table { font-size: 1rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
@@ -112,3 +117,45 @@ a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .wp-block-comment-template, .wp-block-comment-template ol { padding: 0; list-style: none; }
 .wp-block-comment-template ol { padding-inline-start: 1.5rem; }
 .wp-block-comments .comment-respond { margin-block-start: 3rem; }
+.wp-block-comments .comment-reply-title { margin-block: 0 1.25rem; }
+.wp-block-comment-author-name,
+.wp-block-comment-author-name a { color: var(--wp--preset--color--contrast); text-decoration: none; }
+.wp-block-comment-date a { color: var(--wp--preset--color--muted); text-decoration: none; }
+:is(.wp-block-comment-author-name, .wp-block-comment-date) a:hover { color: var(--wp--preset--color--lamp); text-decoration: underline; }
+
+/* Embeds written for light pages get an opaque white backdrop when the page is dark. */
+iframe { color-scheme: light; }
+
+/* Jetpack: share buttons, likes and the comment box. */
+.wp-block-post-content .sharedaddy { margin-block-start: 2.5rem; }
+.wp-block-post-content .sharedaddy + .sharedaddy { margin-block-start: 1rem; }
+.wp-block-post-content .sd-sharing { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.wp-block-post-content div.sharedaddy h3.sd-title { margin: 0; color: var(--wp--preset--color--muted); font: 400 1rem/1.5 var(--wp--preset--font-family--body); letter-spacing: 0; }
+.wp-block-post-content div.sharedaddy h3.sd-title::before { display: none; }
+/* The like button already says "Like". */
+.wp-block-post-content div.sd-like h3.sd-title { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wp-block-post-content .sd-content ul { display: flex; flex-wrap: wrap; gap: .5rem; }
+.wp-block-post-content .sd-content ul li { margin: 0; }
+.wp-block-post-content .sd-content ul li.share-end { display: none; }
+.wp-block-post-content .sd-sharing .sd-content ul li a.sd-button {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	min-block-size: 2.75rem;
+	box-sizing: border-box;
+	padding: 0 .875rem;
+	border: 1px solid #8a8a8a;
+	border-radius: 4px;
+	background: transparent;
+	box-shadow: none;
+	color: var(--wp--preset--color--contrast) !important;
+	font: 550 1rem/1 var(--wp--preset--font-family--body);
+}
+.wp-block-post-content .sd-sharing .sd-content ul li a.sd-button::before { top: 0; }
+.wp-block-post-content .sd-sharing .sd-content ul li a.sd-button > span { margin: 0; line-height: 1; }
+.wp-block-post-content .sd-sharing .sd-content ul li a.sd-button:hover { border-color: currentColor; color: var(--wp--preset--color--lamp) !important; }
+
+.jetpack-comments .jetpack-comments__box { border: 1px solid #8a8a8a; border-radius: 4px; }
+.jetpack-comments .jetpack-comments__box:has(:is(textarea, [contenteditable]):focus) { border-color: var(--wp--preset--color--lamp); box-shadow: 0 0 0 1px var(--wp--preset--color--lamp); }
+.jetpack-comments .jetpack-comments__avatar { border-radius: 4px; }
+.jetpack-comments .jetpack-comments__submit input:disabled:not(.is-busy) { background: var(--wp--preset--color--surface); color: var(--wp--preset--color--muted); -webkit-text-fill-color: currentColor; }

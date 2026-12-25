@@ -116,3 +116,24 @@ function fallback_icon(): void {
 	);
 }
 add_action( 'wp_head', __NAMESPACE__ . '\fallback_icon' );
+
+/**
+ * Sends visitors from retired pages to their replacements. A published page at the old address wins.
+ */
+function redirect_retired_pages(): void {
+	$retired = array(
+		'tentang' => '/about/',
+	);
+
+	if ( ! is_404() ) {
+		return;
+	}
+
+	$path = trim( (string) wp_parse_url( home_url( add_query_arg( array() ) ), PHP_URL_PATH ), '/' );
+
+	if ( isset( $retired[ $path ] ) ) {
+		wp_safe_redirect( home_url( $retired[ $path ] ), 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', __NAMESPACE__ . '\redirect_retired_pages' );

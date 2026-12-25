@@ -18,6 +18,9 @@ The home page text is in Appearance, Editor, Templates, Front Page.
 
 == Changelog ==
 
+= 1.0.2 =
+* Redirect /tentang/ to /about/.
+
 = 1.0.1 =
 * Style the share buttons, likes and comment box added by WordPress.com.
 
